@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "conditional-contact-odds",
   "name": "Conditional Contact Odds",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "How much one extra neighbour of type B changes the odds a cell is type A, holding every other type's neighbour count fixed.",
   "icon": "hub",

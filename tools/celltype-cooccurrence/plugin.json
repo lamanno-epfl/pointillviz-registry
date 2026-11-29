@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "celltype-cooccurrence",
   "name": "Cell-Type Co-occurrence",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Which cell types are found near each other more often than expected by chance.",
   "icon": "grid_view",

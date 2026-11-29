@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "categorical-chords",
   "name": "Categorical Chords",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Explore spatial contacts or shared membership between categorical annotations with count-weighted ribbons and enrichment colors.",
   "icon": "donut_large",

@@ -43,13 +43,11 @@ import numpy as np
 
 from .dataset import PluginError
 
-#: The kinds every manifest schema may declare: schema 1's whole vocabulary,
-#: each drawn by a renderer of the viewer's own.
+#: The summary, the per-cell values and arrows, the table and the charts.
 NATIVE_OUTPUTS = ("summary", "cells", "vectors", "table", "series", "matrix",
                   "radar", "chord")
-#: Every kind a result may hold. Schema 2 added views and files, schema 3
-#: labels and images (`pointillviz_tool.manifest` says which schema may
-#: declare which).
+#: Every kind a manifest may declare and a result may hold: those, and the
+#: tool's own views, files to download, per-cell labels and pictures.
 OUTPUT_KINDS = NATIVE_OUTPUTS + ("views", "files", "labels", "images")
 
 #: The PluginError codes `check_result` raises: the tool RAN and its return
@@ -91,9 +89,8 @@ def output_mismatch(manifest, payload):
     """(missing, extra): declared outputs absent from a payload, and kinds
     present that the manifest never declared.
 
-    The output contract the runner enforces for schema 2 and 3 tools: every
-    kind in `outputs` is returned, and nothing outside `outputs` and
-    `optional_outputs` is.
+    The output contract the runner enforces: every kind in `outputs` is
+    returned, and nothing outside `outputs` and `optional_outputs` is.
     """
     required = manifest["outputs"]
     allowed = required + manifest.get("optional_outputs", [])

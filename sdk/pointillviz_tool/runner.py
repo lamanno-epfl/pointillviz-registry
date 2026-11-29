@@ -47,10 +47,10 @@ Native R tools (an entry ending in .R) are run by `r_bridge`, which starts R
 beside this process and serves its `ds` calls from the same Dataset; what
 comes back is checked exactly like a Python tool's return value.
 
-Nothing here trusts the tool: the result goes through `check_result`, and for
-schemas 2 and 3 through the manifest's output contract, before it is written,
-so a non-conforming tool fails in this process with a clear message rather
-than reaching the browser as a malformed payload.
+Nothing here trusts the tool: the result goes through `check_result`, and
+through the manifest's output contract, before it is written, so a
+non-conforming tool fails in this process with a clear message rather than
+reaching the browser as a malformed payload.
 """
 
 from __future__ import annotations
@@ -160,14 +160,13 @@ def main(argv) -> int:
                      composition=req.get("atlas_composition"),
                      device=req.get("device") or "cpu",
                      log=log, progress=progress)
-        contract = req.get("output_contract")
+        contract = req["output_contract"]
 
         def one(params):
             payload = check_result(run(ds, params), ds.n_cells)
-            if contract:
-                missing, extra = output_mismatch(contract, payload)
-                if missing or extra:
-                    raise PluginError("bad_result", _contract_sentence(missing, extra))
+            missing, extra = output_mismatch(contract, payload)
+            if missing or extra:
+                raise PluginError("bad_result", _contract_sentence(missing, extra))
             return payload
 
         sweep = req.get("sweep")

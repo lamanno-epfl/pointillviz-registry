@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "banksy-niches",
   "name": "BANKSY niches",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Which niches the tissue divides into, judged by what each cell and its neighbours express.",
   "long_description": "Groups cells into niches by their own expression together with their neighbours', with the authors' BANKSY package. Paints the niches on the map, with their cell types, marker genes and a download of every cell's niche.",

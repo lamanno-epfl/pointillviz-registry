@@ -1,4 +1,4 @@
-"""plugin.json: the generated form's source of truth, in schemas 1, 2 and 3."""
+"""plugin.json: the generated form's source of truth."""
 
 import json
 import os
@@ -6,14 +6,13 @@ import os
 import pytest
 
 from pointillviz_tool.manifest import (
-    MAX_JSON_PARAM_BYTES, PARAM_TYPES, SCHEMAS, ManifestError, check_requires,
+    MAX_JSON_PARAM_BYTES, PARAM_TYPES, ManifestError, check_requires,
     coerce_params, language, load, sweep_values, validate, visible_params,
 )
+from pointillviz_tool.results import OUTPUT_KINDS
 
 BASE = {"id": "demo-tool", "name": "Demo", "version": "1.0.0", "author": "a",
         "description": "d", "outputs": ["summary"]}
-V2 = dict(BASE, schema=2, outputs=["views"])
-V3 = dict(BASE, schema=3)
 
 
 def refused(raw, why=None, **kwargs):
@@ -25,12 +24,11 @@ def refused(raw, why=None, **kwargs):
 
 
 def test_vocabulary():
-    assert SCHEMAS == (1, 2, 3)
     assert len(PARAM_TYPES) == 11
 
 
 # ---------------------------------------------------------------------------
-# Identity, entry, params (every schema)
+# Identity, entry, params
 # ---------------------------------------------------------------------------
 def test_identity_fields_are_strict():
     for bad in ("Demo", "d", "demo_tool", "1demo", "demo-", "demo-tool\n"):
@@ -39,17 +37,15 @@ def test_identity_fields_are_strict():
         refused({**BASE, "version": bad})
     refused({**BASE, "params": [{"name": "k\n", "type": "bool"}]})
     refused({**BASE, "name": "  "})
-    refused({**BASE, "schema": 999}, "schemas 1, 2 and 3")
-    refused({**BASE, "schema": "3"})
     refused([BASE])
 
 
 def test_entry_cannot_escape_the_bundle():
-    assert "plain .py filename" in str(refused({**BASE, "entry": "../../backend/serve.py"}))
+    assert "plain .py or .R filename" in str(refused({**BASE, "entry": "../../backend/serve.py"}))
     refused({**BASE, "entry": "sub/tool.py"})
     refused({**BASE, "entry": "tool.sh"})
-    refused({**V3, "entry": "../tool.R"})
-    refused({**V3, "entry": "tool.Rmd"})
+    refused({**BASE, "entry": "../tool.R"})
+    refused({**BASE, "entry": "tool.Rmd"})
 
 
 def test_entry_must_exist_when_a_directory_is_given(tmp_path):
@@ -84,14 +80,14 @@ def test_a_non_numeric_number_is_a_manifest_error(param, requires):
 
 def test_a_genes_preset_is_kept_and_checked():
     gs = {"name": "gs", "type": "genes", "max_items": 30, "optional": True}
-    got = validate({**V3, "params": [dict(gs, preset="top_markers", preset_n=20)]})["params"][0]
+    got = validate({**BASE, "params": [dict(gs, preset="top_markers", preset_n=20)]})["params"][0]
     assert (got["preset"], got["preset_n"], got["max_items"]) == ("top_markers", 20, 30)
-    got = validate({**V3, "params": [dict(gs, preset="top_markers")]})["params"][0]
+    got = validate({**BASE, "params": [dict(gs, preset="top_markers")]})["params"][0]
     assert got["preset_n"] == 30                         # no preset_n: as many as max_items
-    assert "preset" not in validate({**V3, "params": [gs]})["params"][0]
-    refused({**V3, "params": [dict(gs, preset="variable")]}, "preset must be one of top_markers")
-    refused({**V3, "params": [dict(gs, preset="top_markers", preset_n=31)]}, "preset_n must be from 1")
-    refused({**V3, "params": [dict(gs, preset="top_markers", preset_n=-1)]}, "preset_n must be from 1")
+    assert "preset" not in validate({**BASE, "params": [gs]})["params"][0]
+    refused({**BASE, "params": [dict(gs, preset="variable")]}, "preset must be one of top_markers")
+    refused({**BASE, "params": [dict(gs, preset="top_markers", preset_n=31)]}, "preset_n must be from 1")
+    refused({**BASE, "params": [dict(gs, preset="top_markers", preset_n=-1)]}, "preset_n must be from 1")
 
 
 def test_param_names_and_types_are_closed():
@@ -114,30 +110,23 @@ def test_unknown_keys_are_dropped_and_defaults_filled():
 
 
 # ---------------------------------------------------------------------------
-# Schemas 1 and 2
+# Outputs, settings, language, device
 # ---------------------------------------------------------------------------
-def test_schema_one_and_two_output_contracts():
-    assert validate(V2)["schema"] == 2
-    assert validate(dict(V2, schema=1, outputs=["table"]))["schema"] == 1
-    for edits in [dict(schema=1), dict(outputs="views"), dict(optional_outputs=["views"]),
-                  dict(outputs=["new-plot"]), dict(outputs=["labels"]), dict(outputs=["images"]),
-                  dict(schema=1, outputs=["table"], optional_outputs=["summary"])]:
-        refused(dict(V2, **edits))
-    assert validate(dict(V2, outputs=[], optional_outputs=["views"]))["outputs"] == []
+def test_outputs_are_declared_from_one_vocabulary():
+    for kind in OUTPUT_KINDS:
+        assert validate(dict(BASE, outputs=[kind]))["outputs"] == [kind]
+    m = validate({**BASE, "outputs": ["labels", "table"], "optional_outputs": ["images", "files"]})
+    assert m["outputs"] == ["labels", "table"] and m["optional_outputs"] == ["images", "files"]
+    assert validate(dict(BASE, outputs=[], optional_outputs=["views"]))["outputs"] == []
+    for edits in [dict(outputs="views"), dict(outputs=["new-plot"]),
+                  dict(outputs=["views"], optional_outputs=["views"]),
+                  dict(outputs=[], optional_outputs=[]), dict(optional_outputs="views")]:
+        refused(dict(BASE, **edits))
 
 
-def test_resource_keys_are_ignored_before_schema_three():
-    for schema in (1, 2):
-        m = validate({**BASE, "schema": schema, "timeout_s": 0, "memory_mb": "lots",
-                      "gpu": "required", "requires": {"scipy": True}})
-        assert "timeout_s" not in m and "memory_mb" not in m
-        assert "scipy" not in m["requires"] and m["gpu"] is None
-
-
-def test_json_settings_need_schema_two():
-    refused({**BASE, "params": [{"name": "s", "type": "json"}]}, "schema 2")
-    manifest = validate(dict(V2, params=[dict(name="settings", type="json",
-                                               default={"groups": [1, 2]})]))
+def test_json_settings():
+    manifest = validate(dict(BASE, params=[dict(name="settings", type="json",
+                                                 default={"groups": [1, 2]})]))
     assert coerce_params(manifest, {})["settings"] == {"groups": [1, 2]}
     assert coerce_params(manifest, {"settings": '[{"a": true}]'})["settings"] == [{"a": True}]
     for value in ['{', 'null', '"text"', '{"a": NaN}', {"a": float('inf')},
@@ -146,25 +135,20 @@ def test_json_settings_need_schema_two():
             coerce_params(manifest, {"settings": value})
 
 
-# ---------------------------------------------------------------------------
-# Schema 3
-# ---------------------------------------------------------------------------
-def test_schema_three_runs_python_or_r():
-    assert language(validate(V3)) == "python"
-    m = validate({**V3, "entry": "tool.R"})
+def test_the_entry_decides_python_or_r():
+    assert language(validate(BASE)) == "python"
+    m = validate({**BASE, "entry": "tool.R"})
     assert m["entry"] == "tool.R" and language(m) == "r"
-    assert language(validate({**V3, "entry": "niches.r"})) == "r"
-    refused({**BASE, "entry": "tool.R"}, "plain .py filename")
-    refused({**V2, "entry": "tool.R"}, "plain .py filename")
+    assert language(validate({**BASE, "entry": "niches.r"})) == "r"
 
 
-def test_schema_three_declares_a_gpu_in_one_key():
-    assert validate(V3)["gpu"] is None
-    assert validate({**V3, "gpu": None})["gpu"] is None
+def test_a_gpu_is_declared_in_one_key():
+    assert validate(BASE)["gpu"] is None
+    assert validate({**BASE, "gpu": None})["gpu"] is None
     for mode in ("optional", "required"):
-        assert validate({**V3, "gpu": mode})["gpu"] == mode
+        assert validate({**BASE, "gpu": mode})["gpu"] == mode
     for bad in (True, "cuda", "yes", 1):
-        refused({**V3, "gpu": bad}, "optional")
+        refused({**BASE, "gpu": bad}, "optional")
 
 
 @pytest.mark.parametrize("edit, key", [
@@ -173,14 +157,8 @@ def test_schema_three_declares_a_gpu_in_one_key():
     ({"requires": {"scipy": True}}, "requires.scipy"),
     ({"requires": {"scipy": False}}, "requires.scipy"),
 ])
-def test_schema_three_refuses_the_removed_keys(edit, key):
-    refused({**V3, **edit}, key)
-
-
-def test_schema_three_outputs():
-    m = validate({**V3, "outputs": ["labels", "table"], "optional_outputs": ["images", "files"]})
-    assert m["outputs"] == ["labels", "table"] and m["optional_outputs"] == ["images", "files"]
-    assert "timeout_s" not in m and "memory_mb" not in m and "scipy" not in m["requires"]
+def test_a_limit_or_a_library_is_refused(edit, key):
+    refused({**BASE, **edit}, key)
 
 
 # ---------------------------------------------------------------------------
@@ -256,9 +234,8 @@ def test_only_one_number_may_be_swept_and_never_on_a_per_cell_tool():
             "only an int or float")
     refused(dict(SWEPT, params=[RADIUS, {"name": "k", "type": "int", "min": 1, "max": 9,
                                          "sweep": True}]), "at most one parameter")
-    for per_cell in ("cells", "vectors"):
+    for per_cell in ("cells", "vectors", "labels"):
         refused(dict(SWEPT, outputs=["matrix", per_cell]), "per-cell outputs")
-    refused(dict(SWEPT, schema=3, outputs=["matrix", "labels"]), "per-cell outputs")
     refused(dict(SWEPT, params=[dict(RADIUS, sweep_steps=40)]), "sweep_steps")
     assert validate(dict(SWEPT, params=[dict(RADIUS, sweep=False)]))["sweep"] is None
 
@@ -299,7 +276,7 @@ BRANCHES = [
     {"name": "sigma", "type": "float", "default": 1.5, "min": 0.5, "max": 3.0,
      "show_when": when("source", "gene", "continuous")},
 ]
-BRANCHY = dict(V3, params=BRANCHES)
+BRANCHY = dict(BASE, params=BRANCHES)
 
 
 def with_param(i, **edits):
@@ -341,12 +318,12 @@ def test_show_when_values_are_the_controlling_parameters_own():
     smooth = {"name": "smooth", "type": "bool", "default": False}
     sigma = {"name": "sigma", "type": "float", "default": 1.0, "min": 0.5, "max": 3.0}
     for bad in ("true", 1, None):
-        refused(dict(V3, params=[smooth, dict(sigma, show_when=when("smooth", True, bad))]),
+        refused(dict(BASE, params=[smooth, dict(sigma, show_when=when("smooth", True, bad))]),
                 f'smooth is a bool, so show_when "in" must hold true and/or false, not {bad!r}')
 
 
 def test_show_when_values_are_normalised():
-    m = validate(dict(V3, params=[
+    m = validate(dict(BASE, params=[
         {"name": "k", "type": "select", "default": "5", "options": [5, 10]},
         {"name": "g", "type": "gene", "show_when": when("k", 10, "10", 5)},
         {"name": "on", "type": "bool", "default": True},
@@ -375,16 +352,16 @@ def test_show_when_refuses_a_cycle():
     b = {"name": "b", "type": "bool", "default": True, "show_when": when("a", True)}
     c = {"name": "c", "type": "select", "default": "x", "options": ["x", "y"],
          "show_when": when("b", False)}
-    err = refused(dict(V3, params=[a, b, c]), "cycle")
+    err = refused(dict(BASE, params=[a, b, c]), "cycle")
     assert str(err).startswith("params[0] (a): show_when forms a cycle (a → c → b → a)")
     # A parameter that only leads into the cycle is not part of it.
     lead = {"name": "d", "type": "gene", "show_when": when("a", True)}
-    refused(dict(V3, params=[lead, a, b, c]), "params[1] (a): show_when forms a cycle (a → c → b → a)")
-    validate(dict(V3, params=[{k: v for k, v in a.items() if k != "show_when"}, b, c, lead]))
+    refused(dict(BASE, params=[lead, a, b, c]), "params[1] (a): show_when forms a cycle (a → c → b → a)")
+    validate(dict(BASE, params=[{k: v for k, v in a.items() if k != "show_when"}, b, c, lead]))
 
 
 def test_a_parameter_comes_after_the_choice_that_shows_it():
-    refused(dict(V3, params=[BRANCHES[3], SOURCE]),
+    refused(dict(BASE, params=[BRANCHES[3], SOURCE]),
             "params[0] (gene): show_when names source, which is declared after it; put source "
             "above gene, because the form shows a parameter below the choice that reveals it.")
 
@@ -424,21 +401,21 @@ def test_a_level_without_a_field_param_follows_the_first_categorical_field():
     # The form's fallback: a level menu with no field_param that names a
     # parameter lists the levels of the first categorical_field's column.
     level = {"name": "level", "type": "category_value", "label": "Category"}
-    err = refused(dict(V3, params=[SOURCE, BRANCHES[1], level]),
+    err = refused(dict(BASE, params=[SOURCE, BRANCHES[1], level]),
                   "params[2] (level): with no field_param, the form lists the levels of the first "
                   "categorical_field, field, which is shown only while source is category, so "
                   "level must be hidden whenever field is")
     assert 'give it the same "show_when": {"param": "source", "in": ["category"]}' in str(err)
-    refused(dict(V3, params=[SOURCE, BRANCHES[1], dict(level, field_param="fild")]),
+    refused(dict(BASE, params=[SOURCE, BRANCHES[1], dict(level, field_param="fild")]),
             "params[2] (level): its field_param 'fild' names no parameter, and the form then "
             "lists the levels of the first categorical_field, field, which is shown only while")
-    validate(dict(V3, params=[SOURCE, BRANCHES[1], dict(level, show_when=when("source",
+    validate(dict(BASE, params=[SOURCE, BRANCHES[1], dict(level, show_when=when("source",
                                                                           "category"))]))
     # Only the first categorical_field is the fallback; with none, there is
     # no field to follow.
-    validate(dict(V3, params=[SOURCE, {"name": "group", "type": "categorical_field"},
+    validate(dict(BASE, params=[SOURCE, {"name": "group", "type": "categorical_field"},
                               BRANCHES[1], level]))
-    validate(dict(V3, params=[SOURCE, level]))
+    validate(dict(BASE, params=[SOURCE, level]))
 
 
 def test_a_hidden_parameter_gets_its_default_or_none_and_is_never_required():
@@ -460,7 +437,7 @@ def test_a_required_message_names_the_choice_that_shows_the_parameter():
                 "options": [{"value": "category", "label": "Cell type or category"},
                             {"value": "gene", "label": "Gene"},
                             {"value": "continuous", "label": "Continuous column"}]}
-    m = validate(dict(V3, params=[
+    m = validate(dict(BASE, params=[
         gradient,
         {"name": "field", "type": "categorical_field", "label": "Column", "optional": True,
          "show_when": when("source", "category")},
@@ -488,14 +465,14 @@ def test_a_required_message_names_the_choice_that_shows_the_parameter():
     assert refusal({"source": "gene", "gene": "Cd79a", "smooth": "false"}) == \
         "Roughness is required while Smooth is off."
     # Without show_when, the sentence names the parameter alone.
-    plain = validate(dict(V3, params=[{"name": "g", "type": "gene", "label": "Gene"}]))
+    plain = validate(dict(BASE, params=[{"name": "g", "type": "gene", "label": "Gene"}]))
     with pytest.raises(ManifestError) as exc:
         coerce_params(plain, {})
     assert str(exc.value) == "Gene is required."
 
 
 def test_a_hidden_default_is_coerced_like_any_default():
-    m = validate(dict(V3, params=[
+    m = validate(dict(BASE, params=[
         {"name": "on", "type": "bool", "default": False},
         {"name": "k", "type": "int", "default": 99, "min": 1, "max": 50,
          "show_when": when("on", True)},
@@ -510,7 +487,7 @@ def test_a_hidden_default_is_coerced_like_any_default():
 
 
 def test_a_parameter_under_a_hidden_one_is_hidden():
-    m = validate(dict(V3, params=[
+    m = validate(dict(BASE, params=[
         SOURCE,
         {"name": "smooth", "type": "bool", "default": True, "show_when": when("source", "gene")},
         {"name": "sigma", "type": "float", "default": 1.0, "min": 0.5, "max": 3.0,
@@ -536,10 +513,10 @@ def test_visible_params_reads_values_as_coercion_does():
     assert visible_params(dict(m, params=[gene]), {}) == {"gene"}
     # A select with no value and no default matches nothing; a bool with none
     # reads as false, as the viewer draws a switch with no default: off.
-    bare = validate(dict(V3, params=[dict(SOURCE, default=None, optional=True), BRANCHES[3]]))
+    bare = validate(dict(BASE, params=[dict(SOURCE, default=None, optional=True), BRANCHES[3]]))
     assert visible_params(bare, {}) == {"source"}
     assert coerce_params(bare, {"gene": "Actb"}) == {"source": None, "gene": None}
-    switch = validate(dict(V3, params=[
+    switch = validate(dict(BASE, params=[
         {"name": "on", "type": "bool", "optional": True},
         {"name": "off_only", "type": "text", "default": "x", "show_when": when("on", False)},
         {"name": "on_only", "type": "text", "default": "y", "show_when": when("on", True)}]))
@@ -558,7 +535,7 @@ def test_load_reads_and_refuses_in_sentences(tmp_path):
     (tmp_path / "plugin.json").write_bytes(b'{"name": "\xff"}')
     with pytest.raises(ManifestError, match="not valid JSON"):
         load(str(tmp_path))
-    (tmp_path / "plugin.json").write_text(json.dumps({**V3, "entry": "tool.R"}))
+    (tmp_path / "plugin.json").write_text(json.dumps({**BASE, "entry": "tool.R"}))
     (tmp_path / "tool.R").write_text("run <- function(ds, params) list(summary = 'ok')\n")
     assert load(str(tmp_path))["entry"] == "tool.R"
     os.remove(tmp_path / "tool.R")

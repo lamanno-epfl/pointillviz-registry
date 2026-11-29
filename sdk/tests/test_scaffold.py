@@ -23,12 +23,12 @@ from pointillviz_tool.validate import format_report, validate
     ("python", "tool.py", ["summary", "cells"]),
     ("r", "tool.R", ["summary", "labels"]),
 ])
-def test_new_writes_a_complete_schema_3_tool(tmp_path, language, entry, outputs):
+def test_new_writes_a_complete_tool(tmp_path, language, entry, outputs):
     out = scaffold("my-new-tool", str(tmp_path), language=language)
     assert out == os.path.join(str(tmp_path), "my-new-tool")
     assert sorted(os.listdir(out)) == sorted(["README.md", "pixi.toml", "plugin.json", entry])
     m = load(out)
-    assert (m["schema"], m["id"], m["name"], m["entry"]) == (3, "my-new-tool", "My New Tool", entry)
+    assert (m["id"], m["name"], m["entry"]) == ("my-new-tool", "My New Tool", entry)
     assert m["outputs"] == outputs and m["gpu"] is None
     # Public-registry hygiene: an author field with no email address in it.
     assert "@" not in m["author"]

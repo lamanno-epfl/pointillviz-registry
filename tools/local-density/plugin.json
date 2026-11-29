@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "local-density",
   "name": "Local Cell Density",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "How crowded the tissue is around every cell.",
   "icon": "scatter_plot",

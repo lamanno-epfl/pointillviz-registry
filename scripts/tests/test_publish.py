@@ -20,7 +20,7 @@ MNT = "/" + "mnt/"
 
 
 def _manifest(tool, version):
-    return {"schema": 3, "id": tool, "name": tool.title(), "version": version, "author": "a",
+    return {"id": tool, "name": tool.title(), "version": version, "author": "a",
             "description": f"What {tool} does.", "entry": "tool.py", "outputs": ["summary"]}
 
 

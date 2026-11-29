@@ -14,7 +14,7 @@ import check_hygiene  # noqa: E402
 EMAIL = "a" + "@" + "example.org"
 MNT = "/" + "mnt/"
 
-MANIFEST = {"schema": 3, "id": "tool-a", "name": "Tool A", "version": "1.0.0", "author": "A. Author",
+MANIFEST = {"id": "tool-a", "name": "Tool A", "version": "1.0.0", "author": "A. Author",
             "description": "What it does.", "entry": "tool.py", "outputs": ["summary"]}
 
 

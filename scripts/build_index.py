@@ -99,7 +99,7 @@ def main(argv=None) -> int:
         if not _absolute(raw_base):
             _copy_tool(tool_dir, os.path.join(out_dir, raw_base, "tools", tool))
 
-    index = {"schema": 1, "registry": _registry(raw_base), "tools": tools,
+    index = {"registry": _registry(raw_base), "tools": tools,
              "placeholders": _placeholders()}
     text = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
     os.makedirs(out_dir, exist_ok=True)

@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "interface-coherence",
   "name": "Interface Coherence",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Whether two cell types meet along one front or in specks.",
   "icon": "linear_scale",

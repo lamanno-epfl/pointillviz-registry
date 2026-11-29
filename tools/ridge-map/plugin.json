@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "ridge-map",
   "name": "Ridge Map",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "How a gene, or the density of cells, rises and falls across a section, drawn as a relief of ridges.",
   "icon": "landscape",

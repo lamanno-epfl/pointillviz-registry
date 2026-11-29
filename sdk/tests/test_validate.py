@@ -185,7 +185,7 @@ def test_defaults_that_contradict_the_manifest_are_manifest_failures(tmp_path):
     assert "outside its own declared range" in message and "fast" in message
 
 
-def test_schema_3_refuses_the_removed_keys(tmp_path):
+def test_a_limit_in_the_manifest_is_refused(tmp_path):
     r = validate(str(_tool(tmp_path, manifest={"timeout_s": 60, "memory_mb": 2048})))
     assert gate(r, "manifest")["status"] == "fail"
     assert "timeout_s, memory_mb" in gate(r, "manifest")["message"]
@@ -431,16 +431,18 @@ def test_a_rejected_return_value_is_the_result_gates_failure(tmp_path):
     assert result["status"] == "fail" and "bad_length" in result["message"]
 
 
-def test_schema_3_returns_what_it_declares_and_schema_1_is_checked_here(tmp_path):
+def test_a_tool_returns_what_it_declares(tmp_path):
     code = "def run(ds, params):\n    return {'summary': 's'}\n"
-    r = validate(str(_tool(tmp_path, code=code, name="three")))
-    assert "declares cells in outputs" in gate(r, "result")["message"]
+    r = validate(str(_tool(tmp_path, code=code, name="fewer")))
+    result = gate(r, "result")
+    assert result["status"] == "fail" and "declares cells in outputs" in result["message"]
 
-    one = _tool(tmp_path, code="def run(ds, params):\n"
-                               "    return {'summary': 's', 'table': {'columns': ['a'], 'rows': []}}\n",
-                manifest={"schema": 1, "outputs": ["summary"]}, name="one")
-    result = gate(validate(str(one)), "result")
-    assert result["status"] == "fail" and "table, which the manifest does not declare" in result["message"]
+    more = _tool(tmp_path, code="def run(ds, params):\n"
+                                "    return {'summary': 's', 'table': {'columns': ['a'], 'rows': []}}\n",
+                 manifest={"outputs": ["summary"]}, name="more")
+    result = gate(validate(str(more)), "result")
+    assert result["status"] == "fail" and result["detail"] == {"code": "bad_result"}
+    assert "returned table, which plugin.json does not declare" in result["message"]
 
 
 def test_a_blank_map_at_the_defaults_fails_result(tmp_path):
@@ -698,21 +700,6 @@ def test_the_knn_cache_is_not_a_mutation(tmp_path):
 # ===========================================================================
 # Where the tool runs, and cancel
 # ===========================================================================
-def test_a_legacy_tool_gets_the_extra_paths(tmp_path):
-    shim = tmp_path / "app" / "backend"
-    shim.mkdir(parents=True)
-    (shim / "__init__.py").write_text("")
-    (shim / "plugin_api.py").write_text("from pointillviz_tool import PluginError\n")
-    tool = _tool(tmp_path, code=(
-        "from backend.plugin_api import PluginError\n"
-        "def run(ds, params):\n"
-        "    return {'summary': 's', 'cells': {'values': [1.0] * ds.n_cells}}\n"),
-        manifest={"schema": 1, "timeout_s": 60, "memory_mb": 1024})
-    assert gate(validate(str(tool)), "entry")["status"] == "fail"
-    r = validate(str(tool), extra_paths=[str(tmp_path / "app")])
-    assert r["ok"], format_report(r)
-
-
 def test_cancelling_a_validation_ends_it(tmp_path):
     tool = _tool(tmp_path, code=("import time\n"
                                  "def run(ds, params):\n"

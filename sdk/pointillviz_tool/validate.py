@@ -87,7 +87,7 @@ from . import bundle, envs, launch
 from .dataset import DEVICES, PluginError
 from .manifest import (ManifestError, coerce_params, language, load as load_manifest,
                        sweep_values, visible_params)
-from .results import OUTPUT_KINDS, RESULT_CODES, output_mismatch
+from .results import OUTPUT_KINDS, RESULT_CODES
 
 #: Gate order and required-ness. `environment` is required only for a tool
 #: with a pixi.toml (decided per tool in `_validate_dir`).
@@ -118,7 +118,7 @@ class _Skip(Exception):
 # ===========================================================================
 # Public entry point
 # ===========================================================================
-def validate(path: str, *, env: str = None, device: str = "cpu", extra_paths=(),
+def validate(path: str, *, env: str = None, device: str = "cpu",
              run_id: str = None, log=None) -> dict:
     """Run every gate against a tool directory or a `.pvtool` bundle; return the report.
 
@@ -126,19 +126,16 @@ def validate(path: str, *, env: str = None, device: str = "cpu", extra_paths=(),
     default when it has a pixi.toml) or "app" (run under this interpreter;
     the default without one). `device` is the device the runs use ("cpu"
     unless an author is checking a GPU path, whatever the tool's `gpu`
-    says). `extra_paths` go on the runs' PYTHONPATH after the SDK: the app
-    root, for a tool that imports `backend.*`. `run_id` names every run
-    this validation starts, so `launch.cancel(run_id)` stops it; a
-    cancelled run ends the validation. `log` receives pixi's progress
-    while an environment is built.
+    says). `run_id` names every run this validation starts, so
+    `launch.cancel(run_id)` stops it; a cancelled run ends the validation.
+    `log` receives pixi's progress while an environment is built.
     """
     if env not in (None, "own", "app"):
         raise ValueError(f"env must be 'own' or 'app', not {env!r}.")
     if device not in DEVICES:
         raise ValueError(f"device must be 'cpu' or 'cuda', not {device!r}.")
     started = time.perf_counter()
-    options = {"env": env, "device": device, "extra_paths": tuple(extra_paths),
-               "run_id": run_id, "log": log}
+    options = {"env": env, "device": device, "run_id": run_id, "log": log}
     if os.path.isdir(path):
         return _validate_dir(os.path.abspath(path), None, options, started)
     with open(path, "rb") as fh:
@@ -185,13 +182,12 @@ class _Context:
     """What the gates share: the tool, its manifest, its launcher, the fixture, the runs."""
 
     def __init__(self, plugin_dir: str, bundle_bytes=None, *, env=None, device="cpu",
-                 extra_paths=(), run_id=None, log=None):
+                 run_id=None, log=None):
         self.plugin_dir = plugin_dir
         self.bundle_bytes = bundle_bytes
         self.has_pixi = envs.has_pixi(plugin_dir)
         self.env = env or ("own" if self.has_pixi else "app")
         self.device = device
-        self.extra_paths = extra_paths
         self.run_id = run_id
         self.log = log
         self.manifest = None
@@ -272,8 +268,7 @@ class _Context:
         """One gate run, through the driver PointillViz itself uses."""
         self.ran_any = True
         reply = launch.run(self.launcher(), self.plugin_dir, self.manifest, self.dataset(),
-                           params, sweep=sweep, device=self.device, run_id=self.run_id,
-                           extra_paths=self.extra_paths)
+                           params, sweep=sweep, device=self.device, run_id=self.run_id)
         if reply.get("code") == "cancelled":
             self.cancelled = True
         return reply
@@ -574,12 +569,11 @@ def _gate_environment(ctx: _Context):
                 "in. Add one that declares python, numpy and scipy, then run `pixi lock`; "
                 "or validate it in the current environment with --env app."), None
         # Allowed, for a tool that stays on one machine; the registry is
-        # where a schema-3 tool must bring its environment, and an author
-        # should learn that here rather than from a failed CI step.
-        registry = (" The registry accepts a tool only with its pixi.toml and pixi.lock."
-                    if m["schema"] >= 3 else "")
+        # where a tool must bring its environment, and an author should learn
+        # that here rather than from a failed CI step.
         raise _Skip("skipped: the tool has no pixi.toml, so it runs in PointillViz's own "
-                    "environment." + registry)
+                    "environment. The registry accepts a tool only with its pixi.toml "
+                    "and pixi.lock.")
     try:
         envs.pixi_exe()
     except PluginError as exc:
@@ -711,7 +705,7 @@ def _probe_entry(ctx: _Context, launcher: list, entry: str) -> dict:
         child = launch.start(
             [*launcher, "-m", "pointillviz_tool.validate", "--probe-entry",
              ctx.plugin_dir, entry],
-            launch.child_env(ctx.device, ctx.extra_paths), ctx.run_id)
+            launch.child_env(ctx.device), ctx.run_id)
     except OSError as exc:
         return {"ok": False, "phase": "probe", "returncode": None,
                 "stderr": f"Could not start {launcher[0]}: {exc}"}
@@ -1184,17 +1178,10 @@ def _check_sweep(ctx: _Context, m: dict):
     if sweep.get("param") != spec["name"] or len(steps) != len(values):
         return "fail", (f"a sweep over {spec['name']} returned {len(steps)} steps for "
                         f"{len(values)} values."), detail
+    # The runner holds every step to the manifest's outputs: one that lacks a
+    # declared kind or holds another ends the whole sweep as `bad_result`,
+    # which the check above reports.
     refused = [values[i] for i, s in enumerate(steps) if "error" in s]
-    for value, step in zip(values, steps):
-        if "error" in step:
-            continue
-        missing, extra = output_mismatch(m, step)
-        if missing or extra:
-            return "fail", (
-                f"at {spec['name']} = {value} the sweep returned "
-                f"{', '.join(k for k in OUTPUT_KINDS if k in step) or 'nothing'}; the "
-                f"manifest declares {', '.join(m['outputs'])}."
-            ), dict(detail, missing=missing, extra=extra)
     detail["refused"] = refused
     return "pass", (
         f"A {len(values)}-step sweep over {spec['name']} ({values[0]} to {values[-1]}) "
@@ -1389,34 +1376,13 @@ def _gate_result(ctx: _Context):
                             f"(code: {run['code']})"), {"code": run["code"]}
         raise _Skip("skipped: the run did not reach a return value.")
 
+    # The runner holds a tool to its declared outputs, so a return value that
+    # lacks one or holds another has already ended the run as `bad_result`,
+    # above. What reaches this point matches the manifest.
     payload = run.get("result") or {}
     seen = [k for k in OUTPUT_KINDS if k in payload]
     ctx.outputs_seen = seen
-    declared = m["outputs"]
-    missing, extra = output_mismatch(m, payload)
-    detail = {"declared": declared, "seen": seen, "missing": missing, "extra": extra}
-
-    # Schemas 2 and 3 are held to their outputs by the runner itself, so for
-    # them this repeats what the run already enforced; a schema-1 tool is
-    # only held to them here.
-    if missing and extra:
-        return "fail", (
-            f"the manifest declares {', '.join(declared)} but the run returned "
-            f"{', '.join(seen)}: {', '.join(missing)} never arrived and "
-            f"{', '.join(extra)} was not declared."
-        ), detail
-    if missing:
-        return "fail", (
-            f"the manifest declares {', '.join(declared)} but the run returned only "
-            f"{', '.join(seen) or 'nothing'}; the viewer would draw an empty "
-            f"{missing[0]} section. Declare what the tool actually returns."
-        ), detail
-    if extra:
-        return "fail", (
-            f"the run returned {', '.join(extra)}, which the manifest does not declare. "
-            "The manifest is the store listing a user chose from — a tool that paints the "
-            "map when its card says 'table' is a tool nobody picked."
-        ), detail
+    detail = {"declared": m["outputs"], "seen": seen}
     blank = _blank_outputs(payload)
     if blank:
         return "fail", (

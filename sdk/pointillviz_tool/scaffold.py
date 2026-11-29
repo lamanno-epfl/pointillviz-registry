@@ -9,8 +9,8 @@ edited once `pixi lock` has written the lock file. That is the point: an
 author's first run of the validator has to be a PASS, or they cannot tell
 their own first mistake from a broken scaffold.
 
-Two templates, one per language, each a complete schema-3 tool: plugin.json,
-the entry file, pixi.toml and the README that becomes its store page.
+Two templates, one per language, each a complete tool: plugin.json, the entry
+file, pixi.toml and the README that becomes its store page.
 
   python  `tool.py`: per-cell transcript totals, painted as `cells`, with a
           minimum count below which a cell is left unpainted.

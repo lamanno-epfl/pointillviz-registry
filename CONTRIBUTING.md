@@ -80,7 +80,6 @@ The Python starter's manifest:
 
 ```json
 {
-  "schema": 3,
   "id": "my-tool",
   "name": "My Tool",
   "version": "0.1.0",
@@ -109,7 +108,6 @@ The Python starter's manifest:
 
 | Field | Rule |
 |---|---|
-| `schema` | `3` |
 | `id` | 3 to 50 characters: lowercase letters, digits and hyphens, starting with a letter and ending with a letter or a digit. It names the folder, the bundle and the release |
 | `name` | the tool's name as people read it |
 | `version` | `MAJOR.MINOR.PATCH` (see [Versions](#11-versions)) |
@@ -126,7 +124,7 @@ The Python starter's manifest:
 | `tags` | up to 8 short words |
 | `license`, `citation`, `homepage` | optional; cite the method the tool implements |
 
-Schema 3 refuses `timeout_s`, `memory_mb` and `requires.scipy`: how long a tool takes and how much memory it uses are its author's to manage, and its dependencies belong in `pixi.toml`. Keys the schema does not know are dropped.
+A manifest with `timeout_s`, `memory_mb` or `requires.scipy` is refused: how long a tool takes and how much memory it uses are its author's to manage, and its dependencies belong in `pixi.toml`. Any other key that is not in this table is dropped.
 
 ### requires
 

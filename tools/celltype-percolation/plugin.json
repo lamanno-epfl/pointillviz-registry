@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "celltype-percolation",
   "name": "Cell-Type Percolation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Whether a cell type is one connected mass or many islands.",
   "icon": "hub",

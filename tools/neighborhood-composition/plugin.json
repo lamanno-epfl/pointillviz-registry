@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "neighborhood-composition",
   "name": "Neighborhood Composition & Mixing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "How mixed each cell's neighbourhood is, and who sits next to whom.",
   "icon": "blur_on",

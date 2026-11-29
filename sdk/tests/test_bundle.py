@@ -17,7 +17,7 @@ from pointillviz_tool.bundle import (
     BundleError, extract, files, inspect, pack,
 )
 
-MANIFEST = {"schema": 3, "id": "demo-tool", "name": "Demo", "version": "1.2.3",
+MANIFEST = {"id": "demo-tool", "name": "Demo", "version": "1.2.3",
             "author": "a", "description": "d", "outputs": ["summary"]}
 GOOD = {"plugin.json": json.dumps(MANIFEST),
         "tool.py": "def run(ds, params):\n    return {'summary': 'ok'}\n",

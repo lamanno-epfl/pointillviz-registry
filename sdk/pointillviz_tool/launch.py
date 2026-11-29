@@ -25,11 +25,10 @@ it with `cancel(run_id)`.
 
 What the child is given
 -----------------------
-  * `PYTHONPATH`: the folder holding this package, then `extra_paths` (the
-    app root, for tools that import `backend.*`). Set, not appended
-    to: the tool's environment is what its pixi.toml declares, and a
-    PYTHONPATH inherited from the server would put the server's packages,
-    built for another interpreter, in front of it.
+  * `PYTHONPATH`: the folder holding this package, and nothing else. Set,
+    not appended to: the tool's environment is what its pixi.toml declares,
+    and a PYTHONPATH inherited from the server would put the server's
+    packages, built for another interpreter, in front of it.
   * not the tool's folder, on PYTHONPATH or as the folder it starts in.
     Both come before the standard library on sys.path, so a helper the tool
     ships under the name of a module the runner needs (`select.py`) would
@@ -109,7 +108,7 @@ def sdk_root() -> str:
 def run(launcher, plugin_dir: str, manifest: dict, dataset_dir: str,
         params: dict, *, subset=None, section_filter=None,
         atlas_composition=None, sweep: dict = None, device: str = "cpu",
-        run_id: str = None, extra_paths=(), module_name: str = None) -> dict:
+        run_id: str = None, module_name: str = None) -> dict:
     """One tool, one child process, the whole newline-JSON protocol.
 
     Always returns a dict: `{status:"ok", result, logs, seconds,
@@ -134,9 +133,9 @@ def run(launcher, plugin_dir: str, manifest: dict, dataset_dir: str,
         "subset": None if subset is None else [int(i) for i in subset],
         "section_filter": None if section_filter is None else int(section_filter),
         "atlas_composition": atlas_composition,
-        # Schemas 2 and 3 promise their declared outputs and nothing else;
-        # schema 1 makes no such promise.
-        "output_contract": manifest if manifest.get("schema", 1) >= 2 else None,
+        # A tool promises its declared outputs and nothing else: the runner
+        # holds the return value to them.
+        "output_contract": manifest,
         # One module name per tool: two tools whose entry files are both
         # `tool.py` must not collide in the child's sys.modules.
         "module_name": module_name or "pv_tool_" + manifest["id"].replace("-", "_"),
@@ -154,7 +153,7 @@ def run(launcher, plugin_dir: str, manifest: dict, dataset_dir: str,
     try:
         try:
             child = start([*launcher, "-m", "pointillviz_tool.runner", req_path],
-                          child_env(device, extra_paths), run_id)
+                          child_env(device), run_id)
         except OSError as exc:
             return _fail("no_subprocess", f"Could not start the tool: {exc}",
                          logs=[])
@@ -247,14 +246,13 @@ def cancel(run_id: str) -> bool:
     return bool(children)
 
 
-def child_env(device: str = "cpu", extra_paths=()) -> dict:
+def child_env(device: str = "cpu") -> dict:
     """The environment of every process that runs a tool's code: what the
     module docstring lists under "What the child is given". The gates' import
     probe gets it too, so the import it certifies is the import a run makes."""
     env = dict(os.environ)
     # Absolute, because the child does not start where the caller is.
-    env["PYTHONPATH"] = os.pathsep.join(
-        [sdk_root(), *(os.path.abspath(p) for p in extra_paths)])
+    env["PYTHONPATH"] = sdk_root()
     env["POINTILLVIZ_DEVICE"] = device
     if device == "cpu":
         env["CUDA_VISIBLE_DEVICES"] = ""

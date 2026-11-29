@@ -16,6 +16,7 @@ import pytest
 
 from pointillviz_tool import launch
 from pointillviz_tool.fixture import CELL_TYPES, N_CELLS
+from pointillviz_tool.results import OUTPUT_KINDS
 
 SDK = launch.sdk_root()
 
@@ -30,10 +31,15 @@ def _tool(tmp_path, code, name="tool", files=None):
 
 
 def _child(tool_dir, dataset, params=None, **request):
-    """Run the runner on one request; return (protocol lines, the process)."""
+    """Run the runner on one request; return (protocol lines, the process).
+
+    Without an `output_contract` of its own, a request declares every kind as
+    optional, so the tool may return any of them.
+    """
     req = {"plugin_dir": str(tool_dir), "entry": "tool.py", "dataset_dir": dataset,
            "params": params or {}, "subset": None, "section_filter": None,
-           "atlas_composition": None, "output_contract": None,
+           "atlas_composition": None,
+           "output_contract": _manifest(outputs=[], optional_outputs=list(OUTPUT_KINDS)),
            "module_name": "pv_tool_test", "sweep": None, "device": "cpu"}
     req.update(request)
     path = tool_dir.parent / f"{tool_dir.name}-request.json"
@@ -53,7 +59,7 @@ def _no_constants(name):
 
 
 def _manifest(**extra):
-    return dict({"schema": 3, "id": "test-tool", "name": "Test Tool", "entry": "tool.py",
+    return dict({"id": "test-tool", "name": "Test Tool", "entry": "tool.py",
                  "outputs": ["summary"], "optional_outputs": []}, **extra)
 
 
@@ -161,7 +167,7 @@ def test_a_nan_where_a_number_is_required_is_refused_as_json(tmp_path, fixture_d
     assert lines[-1]["t"] == "error" and lines[-1]["code"] == "non_finite"
 
 
-def test_the_output_contract_is_enforced_for_schemas_2_and_3(tmp_path, fixture_dir):
+def test_the_output_contract_is_enforced(tmp_path, fixture_dir):
     tool = _tool(tmp_path, "import numpy as np\n"
                            "def run(ds, params):\n"
                            "    return {'summary': 's', 'cells': {'values': np.zeros(ds.n_cells)}}\n")
@@ -172,12 +178,11 @@ def test_the_output_contract_is_enforced_for_schemas_2_and_3(tmp_path, fixture_d
     assert "declares table in outputs" in last["message"]
     assert "returned cells, which plugin.json does not declare" in last["message"]
 
-    # An optional output may come back or not; schema 1 has no contract at all.
-    lines, _ = _child(tool, fixture_dir,
-                      output_contract=_manifest(outputs=["summary"], optional_outputs=["cells"]))
-    assert lines[-1]["t"] == "result"
-    lines, _ = _child(tool, fixture_dir, output_contract=None)
-    assert lines[-1]["t"] == "result"
+    # An optional output may come back or not.
+    for optional in (["cells"], ["cells", "table"]):
+        lines, _ = _child(tool, fixture_dir,
+                          output_contract=_manifest(outputs=["summary"], optional_outputs=optional))
+        assert lines[-1]["t"] == "result"
 
 
 def test_new_kinds_pass_through_the_runner(tmp_path, fixture_dir):

@@ -1,5 +1,4 @@
 {
-  "schema": 3,
   "id": "gpu-probe",
   "name": "GPU Probe",
   "version": "1.0.0",

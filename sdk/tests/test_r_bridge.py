@@ -41,7 +41,7 @@ def _r_tool(tmp_path, code, name="rtool"):
 
 
 def _manifest(outputs=("summary",), optional=()):
-    return {"schema": 3, "id": "r-test", "name": "R Test", "entry": "tool.R",
+    return {"id": "r-test", "name": "R Test", "entry": "tool.R",
             "outputs": list(outputs), "optional_outputs": list(optional)}
 
 

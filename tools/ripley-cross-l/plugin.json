@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "ripley-cross-l",
   "name": "Ripley's Cross-L Function",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "At what distance cell type B accumulates around cell type A.",
   "icon": "radar",

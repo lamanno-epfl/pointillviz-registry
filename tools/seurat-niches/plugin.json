@@ -1,8 +1,7 @@
 {
-  "schema": 3,
   "id": "seurat-niches",
   "name": "Seurat niches",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "PointillViz reference tools",
   "description": "Which niches the tissue divides into, judged by the cell types around each cell.",
   "long_description": "Groups cells into niches by the cell types among their nearest neighbours, with BuildNicheAssay from the authors' Seurat package. Paints the niches on the map, with their composition and a download of every cell's niche.",

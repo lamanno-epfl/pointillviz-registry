@@ -6,17 +6,15 @@ tool needs from a dataset (`requires`), what the user gets to choose
 generates the entire form, so a tool author writes no UI and the app never
 learns a tool's name.
 
-Three schemas are understood, and a manifest names its own:
+The entry's extension decides the language: `.py`, or `.R` for a native R
+tool. `gpu` is "optional" or "required", and absent for a tool that never uses
+one. A `json` parameter carries structured settings: the host validates the
+JSON envelope, the tool its domain-specific meaning.
 
-  1. Native outputs and parameters only.
-  2. Adds custom views, files, optional outputs and `json` parameters: the
-     host validates the JSON envelope, the tool its domain-specific meaning.
-  3. Adds native R tools (an entry ending in `.R`), the `labels` and `images`
-     outputs, and `gpu` ("optional" or "required"; absent for a tool that
-     never uses one). It drops `timeout_s`, `memory_mb` and `requires.scipy`:
-     time and memory are the author's responsibility, and dependencies are
-     declared by the tool's own pixi environment. Schema 3 refuses those keys;
-     schemas 1 and 2 ignore them.
+A manifest cannot ask for a time limit, a memory limit or a library:
+`timeout_s`, `memory_mb` and `requires.scipy` are refused. Time and memory are
+the author's responsibility, and dependencies are declared by the tool's own
+pixi environment.
 
 Keys this module does not know are dropped, so the normalised manifest is the
 whole contract the host and the viewer act on.
@@ -29,16 +27,9 @@ import math
 import os
 import re
 
-from .results import NATIVE_OUTPUTS, OUTPUT_KINDS
+from .results import OUTPUT_KINDS
 
-SCHEMAS = (1, 2, 3)
-#: The output kinds each schema may declare.
-SCHEMA_OUTPUTS = {
-    1: NATIVE_OUTPUTS,
-    2: NATIVE_OUTPUTS + ("views", "files"),
-    3: OUTPUT_KINDS,
-}
-#: What a schema-3 `gpu` may say. "optional": the tool runs on either device
+#: What `gpu` may say. "optional": the tool runs on either device
 #: and the user chooses. "required": the tool is meant for a GPU, so the app
 #: selects the GPU by default and says so when the machine has none. Either
 #: way it must also run on the CPU: the gates run every tool there (CI has no
@@ -64,8 +55,10 @@ GENE_PRESETS = ("top_markers",)
 _ID_RE = re.compile(r"[a-z][a-z0-9-]{1,48}[a-z0-9]")
 _SEMVER_RE = re.compile(r"\d+\.\d+\.\d+")
 _NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-#: Keys schemas 1 and 2 carried and schema 3 dropped.
-_REMOVED_KEYS = ("timeout_s", "memory_mb")
+#: Top-level keys a manifest is refused for. The host runs a tool with no
+#: clock and no memory cap, so a manifest that names one would promise a limit
+#: nothing enforces.
+_REFUSED_KEYS = ("timeout_s", "memory_mb")
 
 #: A SWEEP runs the tool at several values of ONE numeric parameter in a single
 #: process, so the viewer can scrub between the steps instead of paying the
@@ -127,11 +120,6 @@ def validate(raw: dict, plugin_dir: str = None) -> dict:
     """Validate a manifest dict and return it normalised (defaults filled in)."""
     if not isinstance(raw, dict):
         raise ManifestError("plugin.json must contain a JSON object.")
-    schema = raw.get("schema", 1)
-    if type(schema) is not int or schema not in SCHEMAS:
-        raise ManifestError(f"Unsupported manifest schema {raw.get('schema')!r}; "
-                            "this install understands schemas 1, 2 and 3. "
-                            "Update PointillViz.")
 
     pid = str(raw.get("id") or "")
     if not _ID_RE.fullmatch(pid):
@@ -150,27 +138,24 @@ def validate(raw: dict, plugin_dir: str = None) -> dict:
     # Confined to the plugin directory and to a plain source file: `entry` is
     # joined onto a path the host controls, and "../../etc/x.py" must not be a
     # way to make the host load something outside the bundle. The extension
-    # decides the language, and native R tools exist from schema 3 on.
-    suffixes = (".py", ".R", ".r") if schema >= 3 else (".py",)
-    if os.path.basename(entry) != entry or not entry.endswith(suffixes):
-        kinds = "a plain .py or .R filename" if schema >= 3 else "a plain .py filename"
-        raise ManifestError(f"entry {entry!r} must be {kinds} inside the plugin "
-                            "directory.")
+    # decides the language.
+    if os.path.basename(entry) != entry or not entry.endswith((".py", ".R", ".r")):
+        raise ManifestError(f"entry {entry!r} must be a plain .py or .R filename inside "
+                            "the plugin directory.")
     if plugin_dir and not os.path.isfile(os.path.join(plugin_dir, entry)):
         raise ManifestError(f"entry file {entry!r} does not exist in the bundle.")
 
     requires = raw.get("requires") or {}
     if not isinstance(requires, dict):
         raise ManifestError("requires must be an object.")
-    if schema >= 3:
-        removed = [k for k in _REMOVED_KEYS if k in raw]
-        removed += ["requires.scipy"] if "scipy" in requires else []
-        if removed:
-            raise ManifestError(
-                f"schema 3 has no {', '.join(removed)}: time and memory are the "
-                "author's to manage, and dependencies belong in the tool's "
-                "pixi.toml. Remove the key(s).")
-    gpu = raw.get("gpu") if schema >= 3 else None
+    refused = [k for k in _REFUSED_KEYS if k in raw]
+    refused += ["requires.scipy"] if "scipy" in requires else []
+    if refused:
+        raise ManifestError(
+            f"a manifest has no {', '.join(refused)}: time and memory are the "
+            "author's to manage, and dependencies belong in the tool's "
+            "pixi.toml. Remove the key(s).")
+    gpu = raw.get("gpu")
     if gpu is not None and gpu not in GPU_MODES:
         raise ManifestError(f"gpu {gpu!r} must be \"optional\" or \"required\", or "
                             "left out for a tool that never uses a GPU.")
@@ -179,21 +164,16 @@ def validate(raw: dict, plugin_dir: str = None) -> dict:
     optional_outputs = raw.get("optional_outputs", [])
     if not isinstance(outputs, list) or not isinstance(optional_outputs, list):
         raise ManifestError("outputs and optional_outputs must be lists.")
-    allowed = SCHEMA_OUTPUTS[schema]
-    bad = [str(o) for o in outputs + optional_outputs if o not in allowed]
+    bad = [str(o) for o in outputs + optional_outputs if o not in OUTPUT_KINDS]
     if bad:
-        raise ManifestError(f"unknown output kind(s) {', '.join(bad)} for schema "
-                            f"{schema}; allowed: " + ", ".join(allowed))
+        raise ManifestError(f"unknown output kind(s) {', '.join(bad)}; allowed: "
+                            + ", ".join(OUTPUT_KINDS))
     if not outputs and not optional_outputs:
-        raise ManifestError("outputs must name at least one of: " + ", ".join(allowed))
+        raise ManifestError("outputs must name at least one of: " + ", ".join(OUTPUT_KINDS))
     if len(set(outputs + optional_outputs)) != len(outputs + optional_outputs):
         raise ManifestError("outputs and optional_outputs must not contain duplicate kinds.")
-    if schema == 1 and optional_outputs:
-        raise ManifestError("optional_outputs requires schema 2 or later.")
 
     params = [_validate_param(p, i) for i, p in enumerate(raw.get("params") or [])]
-    if schema == 1 and any(p["type"] == "json" for p in params):
-        raise ManifestError("json parameters require schema 2 or later.")
     swept = [p["name"] for p in params if p.get("sweep")]
     if len(swept) > 1:
         raise ManifestError(f"at most one parameter may be swept; {', '.join(swept)} all "
@@ -217,7 +197,6 @@ def validate(raw: dict, plugin_dir: str = None) -> dict:
         raise ManifestError("requires.spatial must be 'any', '2d' or '3d'.")
 
     return {
-        "schema": schema,
         "id": pid,
         "name": str(raw["name"]).strip(),
         "version": version,

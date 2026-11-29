@@ -83,7 +83,7 @@ elif mode == "orphan":
     os._exit(0)
 '''
 
-MANIFEST = {"schema": 3, "id": "fake-tool", "name": "Fake Tool", "entry": "tool.py"}
+MANIFEST = {"id": "fake-tool", "name": "Fake Tool", "entry": "tool.py"}
 
 
 @pytest.fixture
@@ -162,10 +162,10 @@ def test_a_pip_installed_sdk_reaches_the_tool_alone(tmp_path, tool, fixture_dir)
     assert not os.path.exists(seen["root"])            # removed when the parent exits
 
 
-def test_request_environment_and_logs(fake, tool, fixture_dir, tmp_path):
-    extra = tmp_path / "app-root"
+def test_request_environment_and_logs(fake, tool, fixture_dir, monkeypatch):
+    monkeypatch.setenv("PYTHONPATH", "/somewhere/else")
     reply = _run(fake, tool, fixture_dir, "ok", subset=[3, 1], section_filter=1,
-                 sweep={"param": "k", "values": [5, 10]}, extra_paths=[str(extra)])
+                 sweep={"param": "k", "values": [5, 10]})
     assert reply["status"] == "ok", reply
     seen = reply["result"]["seen"]
 
@@ -174,7 +174,8 @@ def test_request_environment_and_logs(fake, tool, fixture_dir, tmp_path):
     # Not the tool's folder, which -m and PYTHONPATH would both put ahead of
     # the standard library; the runner moves there once its imports are done.
     assert os.path.realpath(seen["cwd"]) == os.path.realpath(launch.sdk_root())
-    assert seen["PYTHONPATH"].split(os.pathsep) == [launch.sdk_root(), str(extra)]
+    # Set, not appended to: the server's own PYTHONPATH does not reach the tool.
+    assert seen["PYTHONPATH"] == launch.sdk_root()
     assert seen["stdin"] == ""                               # no stdin to wait on
 
     req = seen["request"]
@@ -185,19 +186,13 @@ def test_request_environment_and_logs(fake, tool, fixture_dir, tmp_path):
     assert req["sweep"] == {"param": "k", "values": [5, 10]}
     assert req["device"] == "cpu"
     assert req["module_name"] == "pv_tool_fake_tool"
-    assert req["output_contract"]["id"] == "fake-tool"     # schema 3 is held to its outputs
+    assert req["output_contract"]["id"] == "fake-tool"     # a tool is held to its outputs
     assert "memory_mb" not in req and "timeout_s" not in req
 
     # ds.log lines and stderr lines both arrive as logs; progress does not.
     assert "from ds.log" in reply["logs"] and "from print" in reply["logs"]
     assert not any("half way" in line for line in reply["logs"])
     assert reply["tool_seconds"] == 0.01 and reply["seconds"] >= 0
-
-
-def test_schema_one_has_no_output_contract(fake, tool, fixture_dir):
-    reply = launch.run(fake, str(tool), dict(MANIFEST, schema=1), fixture_dir,
-                       {"mode": "ok"})
-    assert reply["result"]["seen"]["request"]["output_contract"] is None
 
 
 def test_cpu_runs_hide_the_gpu(fake, tool, fixture_dir, monkeypatch):
