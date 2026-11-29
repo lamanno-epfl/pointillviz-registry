@@ -1,11 +1,10 @@
 {
-  "schema": 1,
   "registry": "https://github.com/lamanno-epfl/pointillviz-registry",
   "tools": [
     {
       "id": "banksy-niches",
       "name": "BANKSY niches",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which niches the tissue divides into, judged by what each cell and its neighbours express.",
       "author": "PointillViz reference tools",
       "icon": "hub",
@@ -37,10 +36,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "banksy-niches",
         "name": "BANKSY niches",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which niches the tissue divides into, judged by what each cell and its neighbours express.",
         "long_description": "Groups cells into niches by their own expression together with their neighbours', with the authors' BANKSY package. Paints the niches on the map, with their cell types, marker genes and a download of every cell's niche.",
@@ -221,9 +219,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/banksy-niches-v1.0.0/banksy-niches-1.0.0.pvtool",
-        "sha256": "071a9af74131ae72962b1a3de4871567a31f83999c607df79a8834c18a242b4a",
-        "size": 62526
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/banksy-niches-v1.0.1/banksy-niches-1.0.1.pvtool",
+        "sha256": "2b530d021b895f4b78815daad3d4254847a5e5b5d446dd0c1258850b012bd8fe",
+        "size": 62522
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/banksy-niches/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/banksy-niches/preview.svg",
@@ -241,7 +239,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "banksy-niches 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, labels, matrix, table."
+            "message": "banksy-niches 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, labels, matrix, table."
           },
           {
             "id": "environment",
@@ -253,7 +251,7 @@
             "id": "entry",
             "required": true,
             "status": "pass",
-            "message": "tool.py imported in 8.93 s and defines run(ds, params)."
+            "message": "tool.py imported in 12.44 s and defines run(ds, params)."
           },
           {
             "id": "imports",
@@ -265,7 +263,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 4.66 s, returning summary, table, matrix, files, labels and 113 log lines."
+            "message": "ran on the 600-cell fixture in 5.78 s, returning summary, table, matrix, files, labels and 113 log lines."
           },
           {
             "id": "result",
@@ -277,7 +275,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (k_geom=5, lambda_param=0.0, max_m=0, n_top_genes=50, num_nn=10, pca_dims=5, resolution=0.05) in 4.34 s; ran at the maximum corner (k_geom=30, lambda_param=1.0, max_labels=30, n_top_genes=5000, nbr_weight_decay='uniform', num_nn=100, pca_dims=50, refine_iterations=5, resolution=3.0, zscore_by='all') in 5.58 s."
+            "message": "ran at the minimum corner (k_geom=5, lambda_param=0.0, max_m=0, n_top_genes=50, num_nn=10, pca_dims=5, resolution=0.05) in 5.41 s; ran at the maximum corner (k_geom=30, lambda_param=1.0, max_labels=30, n_top_genes=5000, nbr_weight_decay='uniform', num_nn=100, pca_dims=50, refine_iterations=5, resolution=3.0, zscore_by='all') in 6.70 s."
           },
           {
             "id": "no_mutation",
@@ -288,12 +286,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "beeswarm-plot",
       "name": "Beeswarm Plot",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "How marker genes are expressed across cell types or niches, one swarm of cells per group.",
       "author": "PointillViz reference tools",
       "icon": "bubble_chart",
@@ -322,10 +320,9 @@
         "min_cells": 20
       },
       "manifest": {
-        "schema": 3,
         "id": "beeswarm-plot",
         "name": "Beeswarm Plot",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "How marker genes are expressed across cell types or niches, one swarm of cells per group.",
         "long_description": "",
@@ -428,9 +425,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/beeswarm-plot-v1.0.0/beeswarm-plot-1.0.0.pvtool",
-        "sha256": "9326432114d0d50e68cf05a2c261448f5d990617b9f7be6d5526a053b787e2f7",
-        "size": 29721
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/beeswarm-plot-v1.0.1/beeswarm-plot-1.0.1.pvtool",
+        "sha256": "497a550501cc4ad3169ba4dad7f39731b8be56e25b535c09f7a1c2ed133d00f6",
+        "size": 29712
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/beeswarm-plot/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/beeswarm-plot/preview.svg",
@@ -448,7 +445,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "beeswarm-plot 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs images, table, summary, files."
+            "message": "beeswarm-plot 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs images, table, summary, files."
           },
           {
             "id": "environment",
@@ -472,7 +469,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.03 s, returning summary, table, files, images."
+            "message": "ran on the 600-cell fixture in 0.02 s, returning summary, table, files, images."
           },
           {
             "id": "result",
@@ -484,7 +481,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (cmap='viridis') in 0.03 s; ran at the maximum corner (cmap='cividis', threshold=5.0) in 0.02 s."
+            "message": "ran at the minimum corner (cmap='viridis') in 0.02 s; ran at the maximum corner (cmap='cividis', threshold=5.0) in 0.02 s."
           },
           {
             "id": "no_mutation",
@@ -495,12 +492,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "categorical-chords",
       "name": "Categorical Chords",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Explore spatial contacts or shared membership between categorical annotations with count-weighted ribbons and enrichment colors.",
       "author": "PointillViz reference tools",
       "icon": "donut_large",
@@ -529,10 +526,9 @@
         "min_cells": 2
       },
       "manifest": {
-        "schema": 3,
         "id": "categorical-chords",
         "name": "Categorical Chords",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Explore spatial contacts or shared membership between categorical annotations with count-weighted ribbons and enrichment colors.",
         "long_description": "",
@@ -671,9 +667,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/categorical-chords-v1.0.0/categorical-chords-1.0.0.pvtool",
-        "sha256": "495a6994433f45c9ef9b202ffab5520151aff8bed9b8270cb47eaf76b411d41d",
-        "size": 18881
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/categorical-chords-v1.0.1/categorical-chords-1.0.1.pvtool",
+        "sha256": "696296f2f96cb1867ed528ef700c599c6c9927dccda6e29d9eb2cd68a3d21d29",
+        "size": 18873
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/categorical-chords/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/categorical-chords/preview.svg",
@@ -691,7 +687,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "categorical-chords 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs chord, matrix, table, summary."
+            "message": "categorical-chords 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs chord, matrix, table, summary."
           },
           {
             "id": "environment",
@@ -715,7 +711,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.24 s, returning summary, table, matrix, chord."
+            "message": "ran on the 600-cell fixture in 0.20 s, returning summary, table, matrix, chord."
           },
           {
             "id": "result",
@@ -738,12 +734,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "celltype-contact-network",
       "name": "Cell-type contact network",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which cell types touch which, from a Delaunay triangulation of the cells, as a network and a matrix corrected for abundance.",
       "author": "PointillViz reference tools",
       "icon": "hub",
@@ -775,10 +771,9 @@
         "min_cells": 20
       },
       "manifest": {
-        "schema": 3,
         "id": "celltype-contact-network",
         "name": "Cell-type contact network",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which cell types touch which, from a Delaunay triangulation of the cells, as a network and a matrix corrected for abundance.",
         "long_description": "Triangulates each section's cells and counts every edge as a contact. Draws the cell types as a network and as a matrix, coloured by enrichment over abundance.",
@@ -857,9 +852,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-contact-network-v1.0.0/celltype-contact-network-1.0.0.pvtool",
-        "sha256": "4451db93289deee1e2632b0ea2bea990e4233328d0a51efd0d9bdfa9423dffd8",
-        "size": 36379
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-contact-network-v1.0.1/celltype-contact-network-1.0.1.pvtool",
+        "sha256": "bc55b18092c4bce57d97b41396e3ea88b13d10799f9093f1fcf76c4e4feab910",
+        "size": 36371
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-contact-network/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-contact-network/preview.svg",
@@ -877,7 +872,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "celltype-contact-network 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, images, table, files."
+            "message": "celltype-contact-network 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, images, table, files."
           },
           {
             "id": "environment",
@@ -889,7 +884,7 @@
             "id": "entry",
             "required": true,
             "status": "pass",
-            "message": "tool.py imported in 0.23 s and defines run(ds, params)."
+            "message": "tool.py imported in 0.31 s and defines run(ds, params)."
           },
           {
             "id": "imports",
@@ -901,7 +896,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.20 s, returning summary, table, files, images."
+            "message": "ran on the 600-cell fixture in 0.30 s, returning summary, table, files, images."
           },
           {
             "id": "result",
@@ -913,7 +908,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (cutoff=0.5, max_types=5) in 0.15 s; ran at the maximum corner (cutoff=50.0, max_distance=500.0, max_types=60) in 0.15 s."
+            "message": "ran at the minimum corner (cutoff=0.5, max_types=5) in 0.22 s; ran at the maximum corner (cutoff=50.0, max_distance=500.0, max_types=60) in 0.22 s."
           },
           {
             "id": "no_mutation",
@@ -926,12 +921,12 @@
           "filesystem_write"
         ]
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "celltype-cooccurrence",
       "name": "Cell-Type Co-occurrence",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which cell types are found near each other more often than expected by chance.",
       "author": "PointillViz reference tools",
       "icon": "grid_view",
@@ -958,10 +953,9 @@
         "min_cells": 50
       },
       "manifest": {
-        "schema": 3,
         "id": "celltype-cooccurrence",
         "name": "Cell-Type Co-occurrence",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which cell types are found near each other more often than expected by chance.",
         "long_description": "",
@@ -1015,9 +1009,9 @@
         "sweep": "radius"
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-cooccurrence-v1.0.0/celltype-cooccurrence-1.0.0.pvtool",
-        "sha256": "e9071b2c05d342d5f16f3a1a7e79a366b651f3d5aa26d0037b018acd91e9f935",
-        "size": 19858
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-cooccurrence-v1.0.1/celltype-cooccurrence-1.0.1.pvtool",
+        "sha256": "bb29b0b18e91f1e47798e7ccf930e77b3b4d24ad9e86f1b18e27a84a7ee6200e",
+        "size": 19850
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-cooccurrence/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-cooccurrence/preview.svg",
@@ -1035,7 +1029,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "celltype-cooccurrence 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs matrix, table, summary."
+            "message": "celltype-cooccurrence 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs matrix, table, summary."
           },
           {
             "id": "environment",
@@ -1059,7 +1053,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.26 s, returning summary, table, matrix. A 3-step sweep over radius (5.0 to 1000.0) returned every step in 0.20 s."
+            "message": "ran on the 600-cell fixture in 0.24 s, returning summary, table, matrix. A 3-step sweep over radius (5.0 to 1000.0) returned every step in 0.18 s."
           },
           {
             "id": "result",
@@ -1071,7 +1065,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (radius=5.0) in 0.18 s; ran at the maximum corner (radius=1000.0) in 0.19 s."
+            "message": "ran at the minimum corner (radius=5.0) in 0.16 s; ran at the maximum corner (radius=1000.0) in 0.17 s."
           },
           {
             "id": "no_mutation",
@@ -1082,12 +1076,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "celltype-percolation",
       "name": "Cell-Type Percolation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Whether a cell type is one connected mass or many islands.",
       "author": "PointillViz reference tools",
       "icon": "hub",
@@ -1116,10 +1110,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "celltype-percolation",
         "name": "Cell-Type Percolation",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Whether a cell type is one connected mass or many islands.",
         "long_description": "",
@@ -1217,9 +1210,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-percolation-v1.0.0/celltype-percolation-1.0.0.pvtool",
-        "sha256": "63c7e47cb5c039717bbeebc8be3570774dd59251e0c344ba38e7a6bf457bdcc7",
-        "size": 35140
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/celltype-percolation-v1.0.1/celltype-percolation-1.0.1.pvtool",
+        "sha256": "88732eb7c6c5c05d5ade0ab9a1d34fba9d30fa35cce62ba319c73e8efccba465",
+        "size": 35132
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-percolation/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/celltype-percolation/preview.svg",
@@ -1237,7 +1230,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "celltype-percolation 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, series, table."
+            "message": "celltype-percolation 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, series, table."
           },
           {
             "id": "environment",
@@ -1249,7 +1242,7 @@
             "id": "entry",
             "required": true,
             "status": "pass",
-            "message": "tool.py imported in 0.01 s and defines run(ds, params)."
+            "message": "tool.py imported in 0.00 s and defines run(ds, params)."
           },
           {
             "id": "imports",
@@ -1261,7 +1254,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.26 s, returning summary, cells, table, series and 1 log line."
+            "message": "ran on the 600-cell fixture in 0.22 s, returning summary, cells, table, series and 1 log line."
           },
           {
             "id": "result",
@@ -1273,7 +1266,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (giant_frac=0.1, link_scale=0.5, max_per_type=5000, min_cells=10, n_sims=0) in 0.14 s; at the maximum corner (giant_frac=0.9, link_scale=20.0, max_per_type=200000, min_cells=5000, n_sims=49) it refused in words rather than crashing: No category has 5,000 cells with coordinates — the largest has 235. Lower the minimum-cells parameter, or pick a coarser annotation column. (code: no_types)."
+            "message": "ran at the minimum corner (giant_frac=0.1, link_scale=0.5, max_per_type=5000, min_cells=10, n_sims=0) in 0.12 s; at the maximum corner (giant_frac=0.9, link_scale=20.0, max_per_type=200000, min_cells=5000, n_sims=49) it refused in words rather than crashing: No category has 5,000 cells with coordinates — the largest has 235. Lower the minimum-cells parameter, or pick a coarser annotation column. (code: no_types)."
           },
           {
             "id": "no_mutation",
@@ -1284,12 +1277,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "conditional-contact-odds",
       "name": "Conditional Contact Odds",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "How much one extra neighbour of type B changes the odds a cell is type A, holding every other type's neighbour count fixed.",
       "author": "PointillViz reference tools",
       "icon": "hub",
@@ -1316,10 +1309,9 @@
         "min_cells": 500
       },
       "manifest": {
-        "schema": 3,
         "id": "conditional-contact-odds",
         "name": "Conditional Contact Odds",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "How much one extra neighbour of type B changes the odds a cell is type A, holding every other type's neighbour count fixed.",
         "long_description": "",
@@ -1415,9 +1407,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/conditional-contact-odds-v1.0.0/conditional-contact-odds-1.0.0.pvtool",
-        "sha256": "4847b8c73fc5e78bac6827988de01832a39453ecf186a7793e50fcbb094d6d7a",
-        "size": 33193
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/conditional-contact-odds-v1.0.1/conditional-contact-odds-1.0.1.pvtool",
+        "sha256": "47b0b6097829641f6eeaaeaa9c02057bffefa44b25445c52e4e152e76926aa91",
+        "size": 33184
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/conditional-contact-odds/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/conditional-contact-odds/preview.svg",
@@ -1435,7 +1427,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "conditional-contact-odds 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, table."
+            "message": "conditional-contact-odds 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, table."
           },
           {
             "id": "environment",
@@ -1459,7 +1451,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.20 s, returning summary, cells, table, matrix and 3 log lines."
+            "message": "ran on the 600-cell fixture in 0.32 s, returning summary, cells, table, matrix and 3 log lines."
           },
           {
             "id": "result",
@@ -1482,12 +1474,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "expression-hotspots",
       "name": "Expression Hotspots (Getis-Ord Gi*)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Where one gene forms clusters of high or low expression.",
       "author": "PointillViz reference tools",
       "icon": "local_fire_department",
@@ -1516,10 +1508,9 @@
         "min_cells": 100
       },
       "manifest": {
-        "schema": 3,
         "id": "expression-hotspots",
         "name": "Expression Hotspots (Getis-Ord Gi*)",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Where one gene forms clusters of high or low expression.",
         "long_description": "",
@@ -1614,9 +1605,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/expression-hotspots-v1.0.0/expression-hotspots-1.0.0.pvtool",
-        "sha256": "ff58619e408fb69b2debabe0a90df9af25646fd452c7eba617cafb9a81edaf25",
-        "size": 32911
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/expression-hotspots-v1.0.1/expression-hotspots-1.0.1.pvtool",
+        "sha256": "95b010fe7a19ee2008e12caf25a294f3a6fe9053170a6905c8c76c67280b7848",
+        "size": 32903
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/expression-hotspots/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/expression-hotspots/preview.svg",
@@ -1634,7 +1625,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "expression-hotspots 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells."
+            "message": "expression-hotspots 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells."
           },
           {
             "id": "environment",
@@ -1658,7 +1649,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.81 s, returning summary, cells, table and 2 log lines."
+            "message": "ran on the 600-cell fixture in 0.61 s, returning summary, cells, table and 2 log lines."
           },
           {
             "id": "result",
@@ -1670,7 +1661,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (alpha=0.001, fdr=False, k=3) in 0.48 s; ran at the maximum corner (alpha=0.25, k=100, normalize='raw') in 0.48 s."
+            "message": "ran at the minimum corner (alpha=0.001, fdr=False, k=3) in 0.39 s; ran at the maximum corner (alpha=0.25, k=100, normalize='raw') in 0.39 s."
           },
           {
             "id": "no_mutation",
@@ -1681,12 +1672,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "interface-coherence",
       "name": "Interface Coherence",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Whether two cell types meet along one front or in specks.",
       "author": "PointillViz reference tools",
       "icon": "linear_scale",
@@ -1716,10 +1707,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "interface-coherence",
         "name": "Interface Coherence",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Whether two cell types meet along one front or in specks.",
         "long_description": "",
@@ -1814,9 +1804,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/interface-coherence-v1.0.0/interface-coherence-1.0.0.pvtool",
-        "sha256": "86ea614848c646d8ed215d648ee7f5e1865aa6b7bf588064b0390a2a0f6a2c3a",
-        "size": 35915
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/interface-coherence-v1.0.1/interface-coherence-1.0.1.pvtool",
+        "sha256": "846971df3cac248461912ff3545714431a403187b83656abb1fba34d47dce03d",
+        "size": 35907
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/interface-coherence/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/interface-coherence/preview.svg",
@@ -1834,7 +1824,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "interface-coherence 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, series, table."
+            "message": "interface-coherence 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, series, table."
           },
           {
             "id": "environment",
@@ -1858,7 +1848,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.27 s, returning summary, cells, table, series, matrix and 1 log line."
+            "message": "ran on the 600-cell fixture in 0.21 s, returning summary, cells, table, series, matrix and 1 log line."
           },
           {
             "id": "result",
@@ -1870,7 +1860,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (edge_prune=1.0, min_interface=0.0, n_shuffles=5) in 0.19 s; at the maximum corner (edge_prune=20.0, min_interface=1000.0, n_shuffles=99) it refused in words rather than crashing: No pair of groups shares at least 1000 cell diameters of boundary. Lower the minimum reportable interface. (code: no_interface)."
+            "message": "ran at the minimum corner (edge_prune=1.0, min_interface=0.0, n_shuffles=5) in 0.14 s; at the maximum corner (edge_prune=20.0, min_interface=1000.0, n_shuffles=99) it refused in words rather than crashing: No pair of groups shares at least 1000 cell diameters of boundary. Lower the minimum reportable interface. (code: no_interface)."
           },
           {
             "id": "no_mutation",
@@ -1881,12 +1871,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "local-density",
       "name": "Local Cell Density",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "How crowded the tissue is around every cell.",
       "author": "PointillViz reference tools",
       "icon": "scatter_plot",
@@ -1913,10 +1903,9 @@
         "min_cells": 50
       },
       "manifest": {
-        "schema": 3,
         "id": "local-density",
         "name": "Local Cell Density",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "How crowded the tissue is around every cell.",
         "long_description": "",
@@ -1978,9 +1967,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/local-density-v1.0.0/local-density-1.0.0.pvtool",
-        "sha256": "73e0900a46327b35d35eee8c2d0e4cf651accd9a740655f96873ca01770fd588",
-        "size": 21904
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/local-density-v1.0.1/local-density-1.0.1.pvtool",
+        "sha256": "c0804540b0611964ec1cc4ddb7a4f6c60ad2ffc1f1fb73f31fbfcd9378723b3d",
+        "size": 21897
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/local-density/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/local-density/preview.svg",
@@ -1992,13 +1981,13 @@
             "id": "bundle",
             "required": true,
             "status": "pass",
-            "message": "6 files, 21.4 kB packed and 95.6 kB unpacked, plugin.json at the root."
+            "message": "6 files, 21.4 kB packed and 95.5 kB unpacked, plugin.json at the root."
           },
           {
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "local-density 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs cells, series, summary."
+            "message": "local-density 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs cells, series, summary."
           },
           {
             "id": "environment",
@@ -2022,7 +2011,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.25 s, returning summary, cells, series."
+            "message": "ran on the 600-cell fixture in 0.27 s, returning summary, cells, series."
           },
           {
             "id": "result",
@@ -2034,7 +2023,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (k=3) in 0.16 s; ran at the maximum corner (k=50, scale='linear') in 0.18 s."
+            "message": "ran at the minimum corner (k=3) in 0.19 s; ran at the maximum corner (k=50, scale='linear') in 0.19 s."
           },
           {
             "id": "no_mutation",
@@ -2045,12 +2034,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "neighborhood-composition",
       "name": "Neighborhood Composition & Mixing",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "How mixed each cell's neighbourhood is, and who sits next to whom.",
       "author": "PointillViz reference tools",
       "icon": "blur_on",
@@ -2080,10 +2069,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "neighborhood-composition",
         "name": "Neighborhood Composition & Mixing",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "How mixed each cell's neighbourhood is, and who sits next to whom.",
         "long_description": "",
@@ -2149,9 +2137,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/neighborhood-composition-v1.0.0/neighborhood-composition-1.0.0.pvtool",
-        "sha256": "b5f190af0103afc5eb4511ece12bf3a829486eb69273396b039c1df57c504577",
-        "size": 29233
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/neighborhood-composition-v1.0.1/neighborhood-composition-1.0.1.pvtool",
+        "sha256": "a19e4497e602d624383fcf807763a401363d1ba87e528860b05fff2f2eb5bd53",
+        "size": 29225
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/neighborhood-composition/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/neighborhood-composition/preview.svg",
@@ -2163,13 +2151,13 @@
             "id": "bundle",
             "required": true,
             "status": "pass",
-            "message": "6 files, 28.5 kB packed and 117.2 kB unpacked, plugin.json at the root."
+            "message": "6 files, 28.5 kB packed and 117.1 kB unpacked, plugin.json at the root."
           },
           {
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "neighborhood-composition 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, table."
+            "message": "neighborhood-composition 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, matrix, table."
           },
           {
             "id": "environment",
@@ -2193,7 +2181,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.20 s, returning summary, cells, table, matrix and 1 log line."
+            "message": "ran on the 600-cell fixture in 0.19 s, returning summary, cells, table, matrix and 1 log line."
           },
           {
             "id": "result",
@@ -2205,7 +2193,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (k=3, min_type_cells=0) in 0.15 s; at the maximum corner (k=100, min_type_cells=5000) it refused in words rather than crashing: No two categories have at least 5000 cells with coordinates, so there is no composition matrix to build. Lower 'Minimum cells per category'. (code: no_types_pass_floor)."
+            "message": "ran at the minimum corner (k=3, min_type_cells=0) in 0.13 s; at the maximum corner (k=100, min_type_cells=5000) it refused in words rather than crashing: No two categories have at least 5000 cells with coordinates, so there is no composition matrix to build. Lower 'Minimum cells per category'. (code: no_types_pass_floor)."
           },
           {
             "id": "no_mutation",
@@ -2216,12 +2204,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "ridge-map",
       "name": "Ridge Map",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "How a gene, or the density of cells, rises and falls across a section, drawn as a relief of ridges.",
       "author": "PointillViz reference tools",
       "icon": "landscape",
@@ -2251,10 +2239,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "ridge-map",
         "name": "Ridge Map",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "How a gene, or the density of cells, rises and falls across a section, drawn as a relief of ridges.",
         "long_description": "",
@@ -2331,9 +2318,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/ridge-map-v1.0.0/ridge-map-1.0.0.pvtool",
-        "sha256": "9f3074857ac1e3ae7e733272945c66e941f312f6198faf888cc899706c1d6740",
-        "size": 35784
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/ridge-map-v1.0.1/ridge-map-1.0.1.pvtool",
+        "sha256": "72ac271ef3a0d38fbb1bc9ee3ea3154f0ede95f4371bac91e182dc58196dc133",
+        "size": 35776
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/ridge-map/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/ridge-map/preview.svg",
@@ -2351,7 +2338,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "ridge-map 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, images, files."
+            "message": "ridge-map 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, images, files."
           },
           {
             "id": "environment",
@@ -2387,7 +2374,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (relief=1.0, smoothing=0.25, strips=20) in 0.24 s; ran at the maximum corner (relief=30.0, smoothing=3.0, strips=300) in 0.36 s."
+            "message": "ran at the minimum corner (relief=1.0, smoothing=0.25, strips=20) in 0.23 s; ran at the maximum corner (relief=30.0, smoothing=3.0, strips=300) in 0.36 s."
           },
           {
             "id": "no_mutation",
@@ -2398,12 +2385,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "ripley-cross-l",
       "name": "Ripley's Cross-L Function",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "At what distance cell type B accumulates around cell type A.",
       "author": "PointillViz reference tools",
       "icon": "radar",
@@ -2432,10 +2419,9 @@
         "min_cells": 100
       },
       "manifest": {
-        "schema": 3,
         "id": "ripley-cross-l",
         "name": "Ripley's Cross-L Function",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "At what distance cell type B accumulates around cell type A.",
         "long_description": "",
@@ -2547,9 +2533,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/ripley-cross-l-v1.0.0/ripley-cross-l-1.0.0.pvtool",
-        "sha256": "941836a17be976b59c6caa392cc1cdcea41d73852c2e3e86715cfda5018782ac",
-        "size": 28200
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/ripley-cross-l-v1.0.1/ripley-cross-l-1.0.1.pvtool",
+        "sha256": "44fb8b4adc4350393149818262104eb695758b1d9bb4e839e6c03a8ceba0b748",
+        "size": 28193
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/ripley-cross-l/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/ripley-cross-l/preview.svg",
@@ -2567,7 +2553,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "ripley-cross-l 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, series, table."
+            "message": "ripley-cross-l 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, series, table."
           },
           {
             "id": "environment",
@@ -2591,7 +2577,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.21 s, returning summary, table, series and 2 log lines."
+            "message": "ran on the 600-cell fixture in 0.20 s, returning summary, table, series and 2 log lines."
           },
           {
             "id": "result",
@@ -2603,7 +2589,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (max_radius=1.0, n_sims=5, n_steps=4) in 0.13 s; ran at the maximum corner (max_radius=5000.0, n_sims=999, n_steps=200, window='bbox') in 0.58 s."
+            "message": "ran at the minimum corner (max_radius=1.0, n_sims=5, n_steps=4) in 0.13 s; ran at the maximum corner (max_radius=5000.0, n_sims=999, n_steps=200, window='bbox') in 0.56 s."
           },
           {
             "id": "no_mutation",
@@ -2614,12 +2600,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "seurat-niches",
       "name": "Seurat niches",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which niches the tissue divides into, judged by the cell types around each cell.",
       "author": "PointillViz reference tools",
       "icon": "scatter_plot",
@@ -2651,10 +2637,9 @@
         "min_cells": 100
       },
       "manifest": {
-        "schema": 3,
         "id": "seurat-niches",
         "name": "Seurat niches",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which niches the tissue divides into, judged by the cell types around each cell.",
         "long_description": "Groups cells into niches by the cell types among their nearest neighbours, with BuildNicheAssay from the authors' Seurat package. Paints the niches on the map, with their composition and a download of every cell's niche.",
@@ -2733,9 +2718,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/seurat-niches-v1.0.0/seurat-niches-1.0.0.pvtool",
-        "sha256": "8d257e990c3222ac2ee93071c3932a6260f2f6c064aad4add7cb0564d6ccca06",
-        "size": 154961
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/seurat-niches-v1.0.1/seurat-niches-1.0.1.pvtool",
+        "sha256": "740746d9d5ccb1934de9996ef3841816adcfe19f0d413e6185c0d624452e3cf9",
+        "size": 154955
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/seurat-niches/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/seurat-niches/preview.svg",
@@ -2753,7 +2738,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "seurat-niches 1.0.0 by PointillViz reference tools; R entry tool.R, outputs summary, labels, matrix, table."
+            "message": "seurat-niches 1.0.1 by PointillViz reference tools; R entry tool.R, outputs summary, labels, matrix, table."
           },
           {
             "id": "environment",
@@ -2765,7 +2750,7 @@
             "id": "entry",
             "required": true,
             "status": "pass",
-            "message": "tool.R sourced in 3.32 s and defines run <- function(ds, params)."
+            "message": "tool.R sourced in 2.48 s and defines run <- function(ds, params)."
           },
           {
             "id": "imports",
@@ -2777,7 +2762,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 4.16 s, returning summary, table, matrix, files, labels and 1 log line."
+            "message": "ran on the 600-cell fixture in 3.14 s, returning summary, table, matrix, files, labels and 1 log line."
           },
           {
             "id": "result",
@@ -2789,7 +2774,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "ran at the minimum corner (neighbors_k=5, niches_k=2) in 4.05 s; ran at the maximum corner (iter_max=500, neighbors_k=100, niches_k=30) in 4.38 s."
+            "message": "ran at the minimum corner (neighbors_k=5, niches_k=2) in 3.03 s; ran at the maximum corner (iter_max=500, neighbors_k=100, niches_k=30) in 3.31 s."
           },
           {
             "id": "no_mutation",
@@ -2800,12 +2785,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "smoothie",
       "name": "Smoothie",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which genes share a spatial pattern across the tissue, grouped into modules.",
       "author": "PointillViz reference tools",
       "icon": "hub",
@@ -2837,10 +2822,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "smoothie",
         "name": "Smoothie",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which genes share a spatial pattern across the tissue, grouped into modules.",
         "long_description": "Smooths every gene over the tissue, links genes whose smoothed maps correlate and clusters that network into modules, with the authors' Smoothie package. Returns the modules as a table, a figure of each on the tissue and a download of every gene's module.",
@@ -2911,9 +2895,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/smoothie-v1.0.0/smoothie-1.0.0.pvtool",
-        "sha256": "1022722b316604fd195aa20c8a483aa05cd91bbe711391b15212671baa42d453",
-        "size": 58459
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/smoothie-v1.0.1/smoothie-1.0.1.pvtool",
+        "sha256": "0b280e2647439dc647a2b2d3c69fe5011e0d0b837dfe095e0215ba6c01f53f5c",
+        "size": 58451
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/smoothie/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/smoothie/preview.svg",
@@ -2931,7 +2915,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "smoothie 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, table, images, files."
+            "message": "smoothie 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, table, images, files."
           },
           {
             "id": "environment",
@@ -2943,7 +2927,7 @@
             "id": "entry",
             "required": true,
             "status": "pass",
-            "message": "tool.py imported in 4.71 s and defines run(ds, params)."
+            "message": "tool.py imported in 5.97 s and defines run(ds, params)."
           },
           {
             "id": "imports",
@@ -2955,7 +2939,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 11.18 s, returning summary, table, files, images and 57 log lines."
+            "message": "ran on the 600-cell fixture in 11.34 s, returning summary, table, files, images and 57 log lines."
           },
           {
             "id": "result",
@@ -2967,7 +2951,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "at the minimum corner (clustering_power=1.0, correlation_cutoff=0.1, smoothing_width=5.0) it refused in words rather than crashing: At a smoothing width of 5 µm, more than 15% of the tissue has fewer than 10 cells within 15 µm, the reach of the smoothing. Widen it to at least 7 µm. (code: too_sparse); ran at the maximum corner (clustering_power=9.0, correlation_cutoff=0.95, smoothing_width=200.0) in 11.24 s."
+            "message": "at the minimum corner (clustering_power=1.0, correlation_cutoff=0.1, smoothing_width=5.0) it refused in words rather than crashing: At a smoothing width of 5 µm, more than 15% of the tissue has fewer than 10 cells within 15 µm, the reach of the smoothing. Widen it to at least 7 µm. (code: too_sparse); ran at the maximum corner (clustering_power=9.0, correlation_cutoff=0.95, smoothing_width=200.0) in 11.35 s."
           },
           {
             "id": "no_mutation",
@@ -2978,12 +2962,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "tissue-permeability",
       "name": "Tissue Permeability",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which cells one cell type seals off from the rest of the tissue.",
       "author": "PointillViz reference tools",
       "icon": "route",
@@ -3013,10 +2997,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "tissue-permeability",
         "name": "Tissue Permeability",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which cells one cell type seals off from the rest of the tissue.",
         "long_description": "",
@@ -3157,9 +3140,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/tissue-permeability-v1.0.0/tissue-permeability-1.0.0.pvtool",
-        "sha256": "c5efc655b0630934375b6403497f25a5dccee6c86799a2c3affc836140c65b1e",
-        "size": 34913
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/tissue-permeability-v1.0.1/tissue-permeability-1.0.1.pvtool",
+        "sha256": "7da75d4a2d4aacd89a8fe5d6b5d4304e43eb2182685e94fe492dd1d5168b9d78",
+        "size": 34905
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/tissue-permeability/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/tissue-permeability/preview.svg",
@@ -3177,7 +3160,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "tissue-permeability 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, series, table."
+            "message": "tissue-permeability 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, series, table."
           },
           {
             "id": "environment",
@@ -3201,7 +3184,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.29 s, returning summary, cells, table, series."
+            "message": "ran on the 600-cell fixture in 0.72 s, returning summary, cells, table, series."
           },
           {
             "id": "result",
@@ -3213,7 +3196,7 @@
             "id": "edge",
             "required": true,
             "status": "pass",
-            "message": "at the minimum corner (barrier_width=0.0, max_gap=1.5, n_null=2) it refused in words rather than crashing: Nothing here is more than one cell spacing from a source, so there is no route to measure and nothing is enclosed. At a gap of 1.5 spacings almost every cell counts as exposed surface — raise it, or route towards a cell type instead of the surface. (code: no_interior); ran at the maximum corner (barrier_width=3.0, max_gap=20.0, n_null=20, paint='tau', source='type', source_type='Fibroblast') in 0.24 s."
+            "message": "at the minimum corner (barrier_width=0.0, max_gap=1.5, n_null=2) it refused in words rather than crashing: Nothing here is more than one cell spacing from a source, so there is no route to measure and nothing is enclosed. At a gap of 1.5 spacings almost every cell counts as exposed surface — raise it, or route towards a cell type instead of the surface. (code: no_interior); ran at the maximum corner (barrier_width=3.0, max_gap=20.0, n_null=20, paint='tau', source='type', source_type='Fibroblast') in 0.19 s."
           },
           {
             "id": "no_mutation",
@@ -3224,12 +3207,12 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     },
     {
       "id": "vector-field",
       "name": "Vector Field",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Which way a quantity increases across the tissue, as arrows over the section. Gene, cell type or any annotation column — with every arrow that could be noise removed.",
       "author": "PointillViz reference tools",
       "icon": "near_me",
@@ -3257,10 +3240,9 @@
         "min_cells": 200
       },
       "manifest": {
-        "schema": 3,
         "id": "vector-field",
         "name": "Vector Field",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "PointillViz reference tools",
         "description": "Which way a quantity increases across the tissue, as arrows over the section. Gene, cell type or any annotation column — with every arrow that could be noise removed.",
         "long_description": "",
@@ -3414,9 +3396,9 @@
         "sweep": null
       },
       "bundle": {
-        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/vector-field-v1.0.0/vector-field-1.0.0.pvtool",
-        "sha256": "3a9c9907ac53ca7ab6f7bd3b60a052b125cfa254013c50c9159e150df3237b36",
-        "size": 42473
+        "url": "https://github.com/lamanno-epfl/pointillviz-registry/releases/download/vector-field-v1.0.1/vector-field-1.0.1.pvtool",
+        "sha256": "f885d78300b6e9670c1e52d69cd83ab0283fe0801fac755046a736f8376e70c3",
+        "size": 42465
       },
       "readme_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/vector-field/README.md",
       "preview_url": "https://raw.githubusercontent.com/lamanno-epfl/pointillviz-registry/main/tools/vector-field/preview.svg",
@@ -3434,7 +3416,7 @@
             "id": "manifest",
             "required": true,
             "status": "pass",
-            "message": "vector-field 1.0.0 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, vectors, series."
+            "message": "vector-field 1.0.1 by PointillViz reference tools; Python entry tool.py, outputs summary, cells, vectors, series."
           },
           {
             "id": "environment",
@@ -3458,7 +3440,7 @@
             "id": "fixture",
             "required": true,
             "status": "pass",
-            "message": "ran on the 600-cell fixture in 0.02 s, returning summary, cells, vectors, series and 1 log line."
+            "message": "ran on the 600-cell fixture in 0.01 s, returning summary, cells, vectors, series and 1 log line."
           },
           {
             "id": "result",
@@ -3481,7 +3463,7 @@
         ],
         "risks": []
       },
-      "published": "2026-11-27"
+      "published": "2026-11-29"
     }
   ],
   "placeholders": []
